@@ -43,25 +43,41 @@ So the rules were moved out of the prompt and into code. Each rule is a function
 6. Anything held shows up in a list for a person, soonest reply window first, with the reason beside it. A held draft is not an error: it stays an ordinary draft a person can send.
 
 ```mermaid
+---
+config:
+  flowchart:
+    wrappingWidth: 300
+---
 flowchart TB
-    D[Model writes a draft] --> G{Gate checks}
-    G -->|master off, chat off, stopped, window closed| P[Held: shows in the list for a person]
-    G -->|pass| C{Draft checks}
-    C -->|stale| S[Superseded: dropped]
+    D([Model writes a draft]) ==> G{{Gate checks}}
+    G ==>|pass| C{{Draft checks}}
+    C ==>|pass| K{{Pacing and caps}}
+    K ==>|ok, random delay| Q[Queued]
+    Q ==> R{{Send-time recheck}}
+    R ==>|still fine| X([Sent])
+
+    G -->|switched off, stopped<br/>or window closed| P([Held for a person])
     C -->|unsafe or unclear| P
-    C -->|pass| K{Pacing and caps}
-    K -->|over hourly cap| W[Waiting: retried later]
-    W --> K
-    K -->|over daily cap, new chats disabled| P
-    K -->|ok, random delay| Q[Queued]
-    Q --> R{Send-time recheck}
-    R -->|something changed| S
+    K -->|over daily cap or<br/>new chats off| P
     R -->|a rule now holds| P
+
+    C -->|stale| S([Superseded, dropped])
+    R -->|something changed| S
+
+    K -->|over hourly cap| W([Waiting])
     R -->|over a cap| W
-    R -->|still fine| X[Sent]
-    X --> A[(Audit log)]
-    P --> A
-    S --> A
+    W -.->|retried later| K
+
+    X & P & S --> A[(Audit log)]
+
+    classDef sent fill:#1a7f37,stroke:#1a7f37,color:#ffffff
+    classDef held fill:#9a6700,stroke:#9a6700,color:#ffffff
+    classDef dropped fill:#6e7781,stroke:#6e7781,color:#ffffff
+    classDef wait fill:#0969da,stroke:#0969da,color:#ffffff
+    class X sent
+    class P held
+    class S dropped
+    class W wait
 ```
 
 ## Reasons
