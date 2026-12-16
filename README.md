@@ -1,6 +1,6 @@
 # agent-send-guardrails
 
-![node](https://img.shields.io/badge/node-22.18%2B-339933) ![typescript](https://img.shields.io/badge/typescript-7-3178c6) ![licence](https://img.shields.io/badge/licence-MIT-blue) ![tests](https://img.shields.io/badge/tests-94%20passing-brightgreen) ![no key](https://img.shields.io/badge/API%20key-not%20needed-lightgrey) ![runtime deps](https://img.shields.io/badge/runtime%20dependencies-0-lightgrey)
+[![tests](https://github.com/michaelsimunec/agent-send-guardrails/actions/workflows/tests.yml/badge.svg)](https://github.com/michaelsimunec/agent-send-guardrails/actions/workflows/tests.yml) ![node](https://img.shields.io/badge/node-22.18%2B-339933) ![typescript](https://img.shields.io/badge/typescript-7-3178c6) ![licence](https://img.shields.io/badge/licence-MIT-blue) ![no key](https://img.shields.io/badge/API%20key-not%20needed-lightgrey) ![runtime deps](https://img.shields.io/badge/runtime%20dependencies-0-lightgrey)
 
 A small TypeScript library for letting an AI write replies to customers without letting it send them. The model writes a draft. Plain code, with no model in the loop, then decides one of three things: send it later, hold it for a person with a typed reason, or drop it. The model never has a send tool.
 
