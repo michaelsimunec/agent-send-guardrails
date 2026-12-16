@@ -1,0 +1,31 @@
+import type { Reason } from "./types.ts";
+
+/** One plain line per reason. Shown beside a held draft, in the demo and in the check_draft tool. */
+export const REASON_TEXT: Record<Reason, string> = {
+  guard_error: "A check broke while running, so the draft was not sent.",
+  unknown_chat: "No chat with that id exists.",
+  master_switch_off: "Sending is turned off for the whole account.",
+  chat_switched_off: "Someone turned automatic replies off for this chat.",
+  chat_silenced: "This customer opted out, so only a person can write to this chat.",
+  window_closed: "The channel no longer lets us reply to this chat.",
+  empty_draft: "The draft has no text, or still contains a template tag.",
+  opted_out: "The customer's latest message tells us to stop writing.",
+  unreadable_media: "The latest message is an attachment or blank, so the model could not have understood it.",
+  mixed_script: "A word mixes alphabets, a common way to disguise text.",
+  prompt_injection: "Text the model read tries to give it orders.",
+  ai_denial: "The draft says or implies that a human wrote it.",
+  repeat_inbound: "The customer keeps sending identical text, which looks like a loop or another bot.",
+  auto_reply_rate: "This chat has already had a burst of automatic replies.",
+  message_too_long: "One part of the draft is over the length limit.",
+  too_many_parts: "The draft is split into more messages than the limit.",
+  link_not_allowed: "The draft contains a web address that is not an exact allow-listed link.",
+  contact_details: "The draft gives out contact details or suggests continuing elsewhere.",
+  duplicate_text: "Identical wording has already gone out to too many chats today.",
+  daily_chat_cap: "This chat has used its daily allowance of automatic replies.",
+  new_chat_cap_zero: "First replies to new chats are switched off.",
+  hourly_chat_cap: "This chat is at its hourly limit; the draft will be retried.",
+  new_chat_hourly_cap: "Too many first replies this hour; the draft will be retried.",
+  newer_draft: "A later draft took its place.",
+  newer_message: "The customer wrote again, so this answers an outdated message.",
+  person_answered: "A teammate has already replied.",
+};

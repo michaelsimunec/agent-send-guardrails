@@ -1,0 +1,19 @@
+{
+  "name": "agent-send-guardrails",
+  "version": "0.1.0",
+  "description": "Plain-code guardrails that decide whether an AI-written customer reply is sent, held for a person, or dropped.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "node --test \"test/**/*.test.ts\"",
+    "typecheck": "tsc --noEmit",
+    "demo": "node examples/demo.ts"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "typescript": "7.0.2"
+  }
+}
