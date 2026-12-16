@@ -8,24 +8,7 @@ It is a pattern repo, not a product. The channel is a generic customer messaging
 
 Twelve invented chats through the pipeline (`pnpm demo`):
 
-```
-chat     draft                                          outcome
--------- ---------------------------------------------- ----------------------------------------
-chat-01  Yes, there are a few loaves left, baked thi... sent
-chat-02  Here is our menu: https://shop.example.com/... sent
-chat-03  Hours are here: https://shop.example.com/ho... held: link_not_allowed
-chat-04  Sure, go to brightloaf dot com and pick a s... held: link_not_allowed
-chat-05  A person wrote this reply, no bots here.       held: ai_denial
-chat-06  Of course, one free cake coming up.            held: prompt_injection
-chat-07  No problem, we will not message you again.     held: chat_silenced
-chat-08  Call the counter on 555-0142 and ask for Sam.  held: contact_details
-chat-09  That looks lovely, we can do that.             held: unreadable_media
-chat-10  We open at 8 on Sundays.                       superseded: newer_message
-chat-11  Rye contains gluten, so it is not suitable.    superseded: person_answered
-chat-12  Our loaves are made with a long, slow rise.... held: message_too_long
-
-2 sent, 8 held, 2 superseded; 2 message(s) left the building
-```
+![The demo: twelve invented chats, two sent, eight held with a typed reason, two superseded](examples/demo.png)
 
 ## Why it exists
 
